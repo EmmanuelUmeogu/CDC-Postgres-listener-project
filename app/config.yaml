@@ -1,0 +1,24 @@
+db:
+  host: postgres
+  port: 5432
+  user: cdcuser
+  password: cdcpass
+  database: cdcdemo
+
+polling:
+  interval_ms: 1000
+
+filters:
+  include:
+    - "public.users"
+
+artifacts:
+  avro_dir: /artifacts/cdc
+
+schemas:
+  users:
+    version: "v1"
+    path: /schemas/public/users_v1.avsc
+
+offsets:
+  path: /app/offset_store.json

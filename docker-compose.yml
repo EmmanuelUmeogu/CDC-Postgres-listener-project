@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: cdc_pg
+    environment:
+      POSTGRES_USER: cdcuser
+      POSTGRES_PASSWORD: cdcpass
+      POSTGRES_DB: cdcdemo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+
+  listener:
+    build: .
+    container_name: cdc_listener
+    depends_on:
+      - postgres
+    environment:
+      APP_CONFIG: /app/config.yaml
+    volumes:
+      - ./app:/app
+      - ./schemas:/schemas
+      - ./artifacts:/artifacts
+    command: ["python", "/app/listener.py"]
+
+volumes:
+  pgdata:

@@ -1,0 +1,22 @@
+{
+  "type": "record",
+  "name": "EventUserChange",
+  "namespace": "cdc.public.users.v1",
+  "fields": [
+    {
+      "name": "key",
+      "type": {
+        "type": "record",
+        "name": "EventKey",
+        "fields": [
+          { "name": "id", "type": "long" }
+        ]
+      }
+    },
+    { "name": "op", "type": { "type": "enum", "name": "Op", "symbols": ["c","u","d"] } },
+    { "name": "ts_ms", "type": "long" },
+    { "name": "before_json", "type": ["null","string"], "default": null },
+    { "name": "after_json",  "type": ["null","string"], "default": null },
+    { "name": "schema_version", "type": "string", "default": "users_v1" }
+  ]
+}
